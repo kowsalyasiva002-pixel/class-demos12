@@ -1,0 +1,222 @@
+/* =========================
+   GLOBAL
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Open Sans", Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.main-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px 48px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 1000;
+  background: transparent;
+    box-shadow: none !important;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* =========================
+   LEFT
+========================= */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-logo {
+  width: 85px;
+}
+
+.buy-wrapper {
+  gap:150px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* =========================
+   CENTER NAV LINKS
+========================= */
+.nav-links {
+  display: flex;
+  gap: 20px;
+  font-weight: 200;
+  align-items: center;
+  font-size: 14px;
+   margin-left:-95px;
+  position: absolute;
+  
+  left: 400px;
+  margin-right:150px ;
+    border-bottom: none !important;
+}
+
+.nav-link {
+  color: rgba(255,255,255,0.75);
+  cursor: pointer;
+  height: 48px;
+  line-height: 48px;
+
+ 
+  border-bottom: 2px solid transparent;
+
+}
+
+/* HOVER */
+.nav-links:hover {
+  color: #ffffff;
+
+}
+
+/* ACTIVE */
+.nav-link.active {
+  color: #ffffff;
+  font-weight: 600;
+  border-bottom-color: #2f5bff;
+}
+
+/* =========================
+   INSIGHTS BADGE
+========================= */
+  
+
+
+.new-badge {
+  background: #d84f7a;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  position: absolute;
+  right: -28px;
+  top:5px;
+  
+    line-height: 10px;
+}
+
+/* =========================
+   RIGHT
+========================= */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left:620px;
+}
+
+/* =========================
+   POST PROPERTY BUTTON
+========================= */
+.post-btn {
+  width: 180px;
+  height: 32px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e5f3fd;
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+  color:black;
+}
+
+.nav-free-badge{
+  background: #1dbf73;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px;
+  position: absolute;
+  margin-left: 95px;
+  border-radius: 2px;
+  
+}
+
+/* Hover rings */
+.post-btn::before,
+.post-btn::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  transition: 0.15s;
+}
+
+.post-btn::before {
+  inset: -3px;
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 9px;
+}
+
+.post-btn::after {
+  inset: -6px;
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 10px;
+}
+
+.post-btn:hover::before,
+.post-btn:hover::after {
+  opacity: 1;
+}
+
+/* =========================
+   ICONS
+========================= */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-circle {
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+
+.profile-icon,
+.profile-arrow,
+.menu-icon {
+  color: #fff;
+  font-size: 18px;
+}
+
+.profile-dot {
+  position: absolute;
+  top:0;
+  left:15px;
+  width: 6px;
+  height: 6px;
+  background: red;
+  border-radius: 50%;
+}
+
+
