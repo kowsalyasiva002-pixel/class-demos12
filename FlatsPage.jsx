@@ -1,279 +1,203 @@
-import React, { useState } from "react";
-import {
-  FaChevronDown,
-  FaSearch,
-  FaMicrophone,
-  FaUserCircle,
-  FaBars,
-  FaRupeeSign
-} from "react-icons/fa";
+import React, { useState, useRef, useEffect } from "react";
+import { FaChevronDown, FaUserCircle, FaBars, FaSearch } from "react-icons/fa";
+
+import FiltersBox from "./Filtersbox";
+import LeftSidebar from "./LeftSidebar";
+
+import micIcon from "../public/mic.png";
+import locationIcon from "../public/nearMeV2.png";
 
 import "./FlatsPage.css";
-import flatPageData from "./flatsPageData";
-import { filtersConfig } from "./filtersConfigure";
 
-export default function FlatsPage() {
-  /* ================= STATE ================= */
+function FlatsPage() {
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [selectedType, setSelectedType] = useState("Buy");
+  const [inputActive, setInputActive] = useState(false);
+  const [locationTag, setLocationTag] = useState("Hyderabad");
+  const [searchValue, setSearchValue] = useState("");
 
-  const [activeTopFilter, setActiveTopFilter] = useState(null);
+  const dropdownRef = useRef(null);
+  const searchWrapperRef = useRef(null);
 
-  const [selected, setSelected] = useState({});
-  const [budget, setBudget] = useState({ min: "No min", max: "No max" });
-  const [area, setArea] = useState({
-    unit: "sq.ft",
-    min: "No min",
-    max: "No max"
-  });
-
-  const [openSection, setOpenSection] = useState({});
-
-  /* ================= FUNCTIONS ================= */
-
-  const toggleSelection = (key, value) => {
-    setSelected((prev) => {
-      const list = prev[key] || [];
-
-      if (list.includes(value)) {
-        return { ...prev, [key]: list.filter((v) => v !== value) };
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setShowDropdown(false);
       }
 
-      return { ...prev, [key]: [...list, value] };
-    });
+      if (
+        searchWrapperRef.current &&
+        !searchWrapperRef.current.contains(event.target)
+      ) {
+        setInputActive(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleSelect = (value) => {
+    setSelectedType(value);
+    setShowDropdown(false);
   };
 
-  const clearSection = (key) => {
-    setSelected((prev) => ({ ...prev, [key]: [] }));
+  const handleSearchClick = () => {
+    setInputActive(true);
   };
 
-  const clearAll = () => {
-    setSelected({});
-    setBudget({ min: "No min", max: "No max" });
-    setArea({ unit: "sq.ft", min: "No min", max: "No max" });
+  const handleSearchSubmit = (filtersFromBox) => {
+    if (searchValue.trim()) {
+      setLocationTag(searchValue);
+    }
+
+    setInputActive(false);
+
+    console.log("Applied Filters:", filtersFromBox);
   };
-
-  /* ================= REUSABLE SECTION ================= */
-
-  const Section = ({ title, children, sectionKey }) => (
-    <div className="filter-section">
-      <div
-        className="section-header"
-        onClick={() =>
-          setOpenSection((prev) => ({
-            ...prev,
-            [sectionKey]: !prev[sectionKey]
-          }))
-        }
-      >
-        <span>{title}</span>
-        <FaChevronDown
-          className={openSection[sectionKey] ? "rotate" : ""}
-        />
-      </div>
-
-      {openSection[sectionKey] && (
-        <div className="section-body">{children}</div>
-      )}
-    </div>
-  );
-
-  const Pills = ({ data, keyName }) => (
-    <div className="pill-container">
-      {data.map((item) => {
-        const value = typeof item === "string" ? item : item.name;
-        const active = selected[keyName]?.includes(value);
-
-        return (
-          <div
-            key={value}
-            className={`pill ${active ? "active" : ""}`}
-            onClick={() => toggleSelection(keyName, value)}
-          >
-            {active ? "✓" : "+"} {value}
-          </div>
-        );
-      })}
-    </div>
-  );
 
   return (
-    <div className="flats-page">
-
-      {/* ================= NAVBAR ================= */}
-
-      <div className="navbar">
+    <>
+      {/* NAVBAR */}
+      <div className="custom-navbar">
         <div className="logo">99acres</div>
 
-        <div className="nav-center">
-          <div className="buy-dropdown">
-            Buy <FaChevronDown />
+        <div
+          ref={searchWrapperRef}
+          className={`search-wrapper ${inputActive ? "expanded" : ""}`}
+        >
+          <div className="search-container">
+
+            {/* BUY DROPDOWN */}
+            <div className="buy-wrapper" ref={dropdownRef}>
+              <div
+                className="buy-btn"
+                onClick={() => setShowDropdown(!showDropdown)}
+              >
+                {selectedType}
+                <FaChevronDown className={showDropdown ? "rotate" : ""} />
+              </div>
+
+              {showDropdown && (
+                <div className="dropdown-menu">
+
+                  <div className="dropdown-title">Residential</div>
+                  {["Buy", "Rent", "PG", "Projects"].map((item) => (
+                    <div
+                      key={`res-${item}`}
+                      className="dropdown-item"
+                      onClick={() => handleSelect(item)}
+                    >
+                      {item}
+                    </div>
+                  ))}
+
+                  <div className="dropdown-title">Commercial</div>
+                  {["Buy", "Rent", "PG", "Projects"].map((item) => (
+                    <div
+                      key={`com-${item}`}
+                      className="dropdown-item"
+                      onClick={() => handleSelect(item)}
+                    >
+                      {item}
+                    </div>
+                  ))}
+
+                </div>
+              )}
+            </div>
+
+            <div className="vertical-divider"></div>
+
+            {/* SEARCH INPUT */}
+            <div className="search-input-wrapper">
+
+              {!inputActive ? (
+                <div className="tags-container" onClick={handleSearchClick}>
+                  <div className="location-tag">
+                    {locationTag}
+                    <span
+                      className="remove-icon"
+                      onClick={() => setLocationTag("")}
+                    >
+                      ✕
+                    </span>
+                  </div>
+
+                  <div className="add-more-text">Add more</div>
+
+                  <div className="default-icons">
+                    <img src={micIcon} alt="mic" className="default-mic-icon" />
+                    <FaSearch className="default-search-icon" />
+                  </div>
+                </div>
+              ) : (
+                <div className="input-active">
+                  <input
+                    className="search-input"
+                    placeholder="Enter Locality / Project / Society / Landmark"
+                    autoFocus
+                    value={searchValue}
+                    onChange={(e) => setSearchValue(e.target.value)}
+                  />
+
+                  <img
+                    src={locationIcon}
+                    alt="location"
+                    className="right-location-icon"
+                  />
+
+                  <img src={micIcon} alt="mic" className="mic-icon-img" />
+
+                  <FaSearch
+                    className="search-icon"
+                    onClick={() => handleSearchSubmit({})}
+                  />
+                </div>
+              )}
+
+            </div>
           </div>
 
-          <div className="selected-city">
-            Hyderabad <span className="close">×</span>
-          </div>
-
-          <div className="add-more">Add more</div>
+          {inputActive && (
+            <div className="search-expanded-panel">
+              <FiltersBox
+                onCancel={() => setInputActive(false)}
+                onSearch={(filters) => handleSearchSubmit(filters)}
+              />
+            </div>
+          )}
         </div>
 
-        <div className="search-container">
-          <input placeholder="Search locality / project" />
-          <FaMicrophone className="icon" />
-          <FaSearch className="icon" />
-        </div>
-
-        <div className="nav-right">
+        {/* RIGHT SECTION */}
+        <div className="right-section">
           <button className="post-btn">
             Post property
-            <span className="free-badge">FREE ✨</span>
+            <span className="free-badge">FREE</span>
           </button>
-          <FaUserCircle className="profile-icon" />
-          <FaBars className="menu-icon" />
-        </div>
-      </div>
 
-      {/* ================= TOP FILTER CHIPS ================= */}
-
-      <div className="top-filter-bar">
-        {flatPageData.filters.map((filter) => (
-          <button
-            key={filter.id}
-            className="top-chip"
-            onClick={() =>
-              setActiveTopFilter(
-                activeTopFilter === filter.id ? null : filter.id
-              )
-            }
-          >
-            {filter.label}
-            {filter.id === "budget" && (
-              <FaRupeeSign className="rupee-icon" />
-            )}
+          <div className="user-icon-wrapper">
+            <FaUserCircle size={22} />
+            <div className="notification-dot"></div>
             <FaChevronDown />
-          </button>
-        ))}
-      </div>
-
-      {/* ================= MAIN CONTENT ================= */}
-
-      <div className="content-wrapper">
-
-        {/* ================= LEFT SIDEBAR FILTERS ================= */}
-
-        <div className="left-filters">
-
-          <div className="applied-header">
-            <h3>Applied Filters</h3>
-            <span className="clear-all" onClick={clearAll}>
-              Clear All
-            </span>
           </div>
 
-          <Section title="Budget" sectionKey="budget">
-            <div className="dropdown-row">
-              <select
-                value={budget.min}
-                onChange={(e) =>
-                  setBudget({ ...budget, min: e.target.value })
-                }
-              >
-                <option>No min</option>
-                {filtersConfig.budget.map((b) => (
-                  <option key={b}>{b}</option>
-                ))}
-              </select>
-
-              <select
-                value={budget.max}
-                onChange={(e) =>
-                  setBudget({ ...budget, max: e.target.value })
-                }
-              >
-                <option>No max</option>
-                {filtersConfig.budget.map((b) => (
-                  <option key={b}>{b}</option>
-                ))}
-              </select>
-            </div>
-          </Section>
-
-          <Section title="Type of Property" sectionKey="propertyType">
-            <Pills
-              data={filtersConfig.propertyType}
-              keyName="propertyType"
-            />
-          </Section>
-
-          <Section title="No. of Bedrooms" sectionKey="bedrooms">
-            <Pills
-              data={filtersConfig.bedrooms}
-              keyName="bedrooms"
-            />
-          </Section>
-
-          <Section title="Construction Status" sectionKey="construction">
-            <Pills
-              data={filtersConfig.constructionStatus}
-              keyName="constructionStatus"
-            />
-          </Section>
-
-          <Section title="Posted By" sectionKey="postedBy">
-            <Pills
-              data={filtersConfig.postedBy}
-              keyName="postedBy"
-            />
-          </Section>
-
-          <Section title="Area" sectionKey="area">
-            <div className="dropdown-row">
-              <select
-                value={area.unit}
-                onChange={(e) =>
-                  setArea({ ...area, unit: e.target.value })
-                }
-              >
-                {filtersConfig.areaUnits.map((u) => (
-                  <option key={u}>{u}</option>
-                ))}
-              </select>
-
-              <select
-                value={area.min}
-                onChange={(e) =>
-                  setArea({ ...area, min: e.target.value })
-                }
-              >
-                <option>No min</option>
-                {filtersConfig.areaValues.map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-
-              <select
-                value={area.max}
-                onChange={(e) =>
-                  setArea({ ...area, max: e.target.value })
-                }
-              >
-                <option>No max</option>
-                {filtersConfig.areaValues.map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </div>
-          </Section>
-
+          <FaBars className="hamburger" />
         </div>
+      </div>
 
-        {/* ================= RIGHT PROPERTY LIST ================= */}
+      {/* PAGE BODY */}
+      <div className="page-layout">
 
-        <div className="right-content">
-          <h2>Property Listings Area</h2>
+        <LeftSidebar />
+
+        <div className="property-results">
+          <h2>33816 results | Property in Hyderabad for Sale</h2>
         </div>
 
       </div>
-    </div>
+    </>
   );
 }
 
-
+export default FlatsPage;

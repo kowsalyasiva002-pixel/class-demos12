@@ -11,7 +11,7 @@ const cities = [
   "Buy in Coimbatore"
 ];
 
-export default function ExploreRealEstate() {
+export default function BuyDropdown() {
   const [activeTab, setActiveTab] = useState("Buy");
 
   return (
@@ -76,7 +76,7 @@ export default function ExploreRealEstate() {
           </div>
 
           <div className="right-link">
-            View top cities <FaChevronRight />
+            View top cities 
           </div>
         </div>
       </div>

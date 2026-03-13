@@ -22,6 +22,7 @@
   z-index: 1000;
   background: transparent;
     box-shadow: none !important;
+    color: #fff;
 }
 
 .navbar-container {
@@ -193,6 +194,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  color:black;
 }
 
 .profile-wrapper {
@@ -217,6 +219,70 @@
   height: 6px;
   background: red;
   border-radius: 50%;
+}/* MainNavbar.css */
+.location-dropdown {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
 }
 
 
+
+
+
+/* BUY DROPDOWN */
+
+.buy-wrapper{
+  position: relative;
+  cursor: pointer;
+}
+
+.location-dropdown{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+
+
+/* ROTATE TO UP */
+.arrow.rotate{
+  transform: rotate(180deg);
+}
+
+.buy-dropdown{
+  position:absolute;
+  top:35px;
+  left:0;
+  background:white;
+  color:black;
+  border:1px solid #ddd;
+  box-shadow:0 4px 8px rgba(0,0,0,0.15);
+  padding:10px;
+  border-radius:4px;
+  z-index:1000;
+}
+
+/* ACTIVE BLUE LINE */
+
+.buy-wrapper.active,
+.nav-link.active,
+.icon-circle.active,
+.profile-wrapper.active,
+.menu-icon.active{
+  border-bottom:3px solid #0078db;
+}
+
+/* ARROW ROTATION */
+
+.arrow{
+  margin-left:4px;
+  display:inline-flex;
+  align-items:center;
+  width: 30px;
+  height:30px;
+}
+.arrow.rotate{
+  transform:rotate(180deg);
+}

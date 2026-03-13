@@ -100,7 +100,7 @@ export default function DealersDropdown() {
             <h3>{menuData.promoCard.title}</h3>
             <p>{menuData.promoCard.subtitle}</p>
 
-            <button className="post-btn">
+            <button className="dealers-post-btn">
               {menuData.promoCard.button}
             </button>
 

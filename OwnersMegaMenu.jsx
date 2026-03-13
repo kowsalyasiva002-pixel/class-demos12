@@ -48,7 +48,7 @@ export default function OwnersMegaMenu() {
               {item.text}
 
               {item.badge && (
-                <span className={`owner-badge ${item.badge.toLowerCase()}`}>
+                <span className={`owner-badge-1 ${item.badge.toLowerCase()}`}>
                   {item.badge}
                 </span>
               )}
