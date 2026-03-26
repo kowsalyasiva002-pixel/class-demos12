@@ -2,7 +2,7 @@
    GLOBAL
 ========================= */
 * {
-  box-sizing: border-box;
+
   margin: 0;
   padding: 0;
   font-family: "Open Sans", Arial, Helvetica, sans-serif;
@@ -16,19 +16,23 @@
   top: 0;
   left: 0;
   width: 100%;
-  padding: 18px 48px;
-  font-size: 14px;
-  font-weight: 600;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 50px;
   z-index: 1000;
+
   background: transparent;
-    box-shadow: none !important;
-    color: #fff;
+  color: #fff;
 }
 
 .navbar-container {
   display: flex;
   align-items: center;
-  position: relative;
+  
 }
 
 /* =========================
@@ -37,13 +41,13 @@
 .navbar-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  margin-left:25px;
 }
 
 .navbar-logo {
   width: 85px;
 }
-
 .buy-wrapper {
   gap:150px;
   color: #fff;
@@ -62,12 +66,9 @@
   font-weight: 200;
   align-items: center;
   font-size: 14px;
-   margin-left:-95px;
-  position: absolute;
-  
-  left: 400px;
-  margin-right:150px ;
     border-bottom: none !important;
+   
+    
 }
 
 .nav-link {
@@ -109,8 +110,8 @@
   border: 1px solid #fff;
   border-radius: 2px;
   position: absolute;
-  right: -28px;
-  top:5px;
+  
+  
   
     line-height: 10px;
 }
@@ -122,13 +123,14 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-left:620px;
+ 
+
 }
 
 /* =========================
    POST PROPERTY BUTTON
 ========================= */
-.post-btn {
+.post-btn-navbar{
   width: 180px;
   height: 32px;
   background: #fff;
@@ -138,6 +140,7 @@
   cursor: pointer;
   position: relative;
   color:black;
+  padding-left: -125px;
 }
 
 .nav-free-badge{
@@ -145,35 +148,35 @@
   color: #fff;
   font-size: 10px;
   padding: 2px;
-  position: absolute;
-  margin-left: 95px;
+  
+  
   border-radius: 2px;
   
 }
 
 /* Hover rings */
-.post-btn::before,
-.post-btn::after {
+.post-btn-navbar::before,
+.post-btn-navbar::after {
   content: "";
   position: absolute;
   opacity: 0;
   transition: 0.15s;
 }
 
-.post-btn::before {
+.post-btn-navbar::before {
   inset: -3px;
   border: 1px solid rgba(255,255,255,0.6);
   border-radius: 9px;
 }
 
-.post-btn::after {
+.post-btn-navbar::after {
   inset: -6px;
   border: 1px solid rgba(255,255,255,0.9);
   border-radius: 10px;
 }
 
-.post-btn:hover::before,
-.post-btn:hover::after {
+.post-btn-navbar:hover::before,
+.post-btn-navbar:hover::after {
   opacity: 1;
 }
 
@@ -231,38 +234,35 @@
 
 
 
-/* BUY DROPDOWN */
+
 
 .buy-wrapper{
   position: relative;
   cursor: pointer;
-}
-
-.location-dropdown{
   display:flex;
   align-items:center;
   gap:5px;
 }
-
-
-
-/* ROTATE TO UP */
-.arrow.rotate{
-  transform: rotate(180deg);
+.buy-dropdown {
+  position: absolute;
+  top: 20px;
+  left: -80px;
+  background-color: #ffffff;
+  pointer-events:none;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  z-index: 1000;
+  visibility: visible;
+  display: block; width: 680px;
+    height: 442px;border-radius: 12px;
 }
 
-.buy-dropdown{
-  position:absolute;
-  top:35px;
-  left:0;
-  background:white;
-  color:black;
-  border:1px solid #ddd;
-  box-shadow:0 4px 8px rgba(0,0,0,0.15);
-  padding:10px;
-  border-radius:4px;
-  z-index:1000;
-}
+/* DROPDOWN SHOW */
+
+
+
+
+   
 
 /* ACTIVE BLUE LINE */
 
@@ -271,7 +271,8 @@
 .icon-circle.active,
 .profile-wrapper.active,
 .menu-icon.active{
-  border-bottom:3px solid #0078db;
+  border-bottom:2px solid #0078db;
+  
 }
 
 /* ARROW ROTATION */
@@ -280,9 +281,289 @@
   margin-left:4px;
   display:inline-flex;
   align-items:center;
-  width: 30px;
-  height:30px;
+  width: 10px;
+  height:10px;
 }
 .arrow.rotate{
-  transform:rotate(180deg);
+  transform:rotate(225deg);
+}.buy-overlay {
+  position: absolute;
+  top: 70px;
+  left: 120px;
+  z-index: 999;
+}/* SUPPORT DROPDOWN */
+/* WRAPPER */
+.support-wrapper {
+  position: relative;
+}
+
+/* DROPDOWN */
+.support-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 300px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  padding: 16px;
+  z-index: 9999;
+}
+
+/* HEADER */
+.support-header h4 {
+  font-size: 12px;
+  color: #888;
+}
+
+.timing {
+  font-size: 12px;
+  color: #999;
+  margin: 4px 0;
+}
+
+.main-number {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* INTERNATIONAL ROW */
+.international-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  cursor: pointer;
+  border-top: 1px solid #eee;
+  margin-top: 10px;
+}
+
+/* BOX */
+.international-box {
+  background: #f5f7fb;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 8px;
+  color: #777;
+}
+.contact-box{
+ background: #f5f7fb;
+  
+  color: #777;    width: 280px;
+    height: auto;
+    max-height: 500px;
+    padding-top: 24px;
+    padding-bottom: 18px;
+}
+
+
+.international-box p {
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+/* BUTTON */
+.request-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #0078db;
+  background: white;
+  color: #0078db;
+  border-radius: 6px;
+  cursor: pointer;
+}
+ 
+
+/* DROPDOWN CONTAINER */
+
+
+.profile-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+/* ARROW ROTATION */
+.profile-arrow {
+  transition: transform 0.3s ease;
+}
+
+.profile-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+/* DROPDOWN BOX */
+.profile-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+
+  width: 220px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+  padding: 12px 0;
+  z-index: 2000;
+}
+
+/* HEADER */
+.profile-dropdown h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0078db
+  padding: 0 16px 10px;
+}
+
+/* LIST */
+.profile-dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-dropdown li {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+}
+
+.profile-dropdown li:hover {
+  background: #f5f7fa;
+}
+
+/* POST PROPERTY */
+.post-property-item {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 1px solid #eee;
+  cursor: pointer; color: #041533 !important;
+}
+
+.post-property-item span {
+  background: #1dbf73;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 4px;
+  margin-left: 6px;
+  border-radius: 3px;
+}
+/* OVERLAY */
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 3000;
+}
+
+/* MODAL */
+.login-modal {
+  width: 400px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* HEADER */
+.login-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-header h2 {
+  font-size: 18px;
+  color: #1c2b4a;
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* TEXT */
+.login-subtext {
+  font-size: 13px;
+  color: #777;
+  margin: 10px 0 20px;
+}
+
+/* PHONE INPUT */
+.phone-input-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #2f5bff;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.phone-input-box span {
+  margin-right: 8px;
+  color: #333;
+}
+
+.phone-input-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+}
+
+/* ERROR */
+.error-text {
+  color: red;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* BUTTON */
+.continue-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #7aa6d8;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* DIVIDER */
+.divider {
+  text-align: center;
+  margin: 15px 0;
+  color: #999;
+}
+
+/* EMAIL BUTTON */
+.email-btn {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* TERMS */
+.terms {
+  font-size: 11px;
+  margin-top: 10px;
+  color: #777;
+}
+
+.terms span {
+  color: #2f5bff;
 }

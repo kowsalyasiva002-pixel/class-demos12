@@ -1,51 +1,27 @@
-import React from "react";
 import { Routes, Route } from "react-router-dom";
 
-import HeaderBanner from "./HeaderBanner";
-import MainNavbar from "./MainNavbar";
-import FlatPage from "./FlatsPage";
-
-
-function HomeLayout() {
-  return (
-    <>
-      <HeaderBanner />
-      <MainNavbar />
-     
-     
-    </>
-  );
-}
+import HomePage from "./Homepage";
+import FlatsPage from "./FlatsPage";
+import PostProperty from "./PostProperty";
 
 function App() {
   return (
-    <Routes>
+    <div>
+      <Routes>
+        {/* ✅ HOME PAGE */}
+        <Route path="/" element={<HomePage />} />
 
-      {/* ===== HOME PAGE ===== */}
-      <Route path="/" element={<HomeLayout />} />
+        {/* ✅ FLATS PAGE ONLY */}
+        <Route path="/buy/flats" element={<FlatsPage />} />
 
-      {/* ===== FLATS PAGE ===== */}
-      <Route path="/buy/flats" element={<FlatPage />} />
+        {/* POST PROPERTY */}
+        <Route path="/post-property" element={<PostProperty />} />
 
-      {/* ===== OTHER BUY ROUTES ===== */}
-      <Route path="/buy/floor" element={<FlatPage />} />
-      <Route path="/buy/independent-house" element={<FlatPage />} />
-
-    </Routes>
+        {/* FALLBACK */}
+        <Route path="*" element={<h2>Page Not Found</h2>} />
+      </Routes>
+    </div>
   );
 }
 
 export default App;
-
-
-
-
-
-
-
-
-
-
-
-
-

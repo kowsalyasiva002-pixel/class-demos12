@@ -103,7 +103,7 @@ export default function FiltersBox({ onSearch, onCancel }) {
           onClick={() => toggleDropdown("types")}
         >
           {getPillLabel("types", selectedTypes, "Property Types")}
-          <span className={`arrow ${openDropdown === "types" ? "rotate" : ""}`} />
+          <span className={`arrow-pill ${openDropdown === "types" ? "rotate" : ""}`} />
         </span>
 
 
@@ -112,7 +112,7 @@ export default function FiltersBox({ onSearch, onCancel }) {
           onClick={() => toggleDropdown("budget")}
         >
           {getPillLabel("budget", [budget], "Budget")}
-          <span className={`arrow ${openDropdown === "budget" ? "rotate" : ""}`} />
+          <span className={`arrow-pill ${openDropdown === "budget" ? "rotate" : ""}`} />
         </span>
 
 
@@ -121,7 +121,7 @@ export default function FiltersBox({ onSearch, onCancel }) {
           onClick={() => toggleDropdown("bedroom")}
         >
           {getPillLabel("bedroom", selectedBedrooms, "Bedroom")}
-          <span className={`arrow ${openDropdown === "bedroom" ? "rotate" : ""}`} />
+          <span className={`arrow-pill ${openDropdown === "bedroom" ? "rotate" : ""}`} />
         </span>
 
 
@@ -130,7 +130,7 @@ export default function FiltersBox({ onSearch, onCancel }) {
           onClick={() => toggleDropdown("construction")}
         >
           {getPillLabel("construction", selectedConstruction, "Construction Status")}
-          <span className={`arrow ${openDropdown === "construction" ? "rotate" : ""}`} />
+          <span className={`arrow-pill ${openDropdown === "construction" ? "rotate" : ""}`} />
         </span>
 
 
@@ -139,7 +139,7 @@ export default function FiltersBox({ onSearch, onCancel }) {
           onClick={() => toggleDropdown("postedBy")}
         >
           {getPillLabel("postedBy", selectedPostedBy, "Posted By")}
-          <span className={`arrow ${openDropdown === "postedBy" ? "rotate" : ""}`} />
+          <span className={`arrow-pill ${openDropdown === "postedBy" ? "rotate" : ""}`} />
         </span>
 
       </div>
@@ -149,7 +149,7 @@ export default function FiltersBox({ onSearch, onCancel }) {
 
       {openDropdown && (
 
-        <div className="dropdown-container">
+        <div className="dropdown-container-f ">
 
           {/* PROPERTY TYPES */}
 

@@ -72,27 +72,28 @@
 
 .dropdown-menu {
   position: absolute;
-  top: 45px;
-  left: 0;
-  width: 220px;
-  background: #fff;
-  border-radius: 8px;
-  padding: 10px 0;
+  top:40px;      /* directly below button */
+  left:-25px;        /* align with button */
+  width: 130px;
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 5px 0;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-  z-index: 9999;
+  z-index: 9999;height: 250px;
+  display: block;
 }
 
 .dropdown-title {
-  font-size: 12px;
+  font-size: 10px;
   color: gray;
-  padding: 6px 18px;
+  padding: 6px;
   font-weight: 600;
 }
 
 .dropdown-item {
-  padding: 10px 18px;
+  padding: 6px ;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 10px;
   color: #333;
 }
 

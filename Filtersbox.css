@@ -24,7 +24,7 @@
 .filter-header {
   display: flex;
   gap: 10px;
-  flex-wrap: wrap;
+ color: #777;
 }
 
 .filter-pill {
@@ -47,7 +47,7 @@
 
 /* ARROW */
 
-.arrow {
+.arrow-pill {
   width: 6px;
   height: 6px;
   border: solid #555;
@@ -56,16 +56,16 @@
   transition: 0.3s;
 }
 
-.arrow.rotate {
-  transform: rotate(-135deg);
+.arrow-pill.rotate {
+  transform: rotate(225deg);
 }
 
 /* DROPDOWN */
 
-.dropdown-container {
+.dropdown-container-f {
   margin-top: 10px;
   border-top: 1px solid #eee;
-  padding-top: 10px;
+  padding-top: 10px;color: #777;
 }
 
 /* SECTION */
@@ -82,6 +82,7 @@
   justify-content: space-between;
   font-size: 13px;
   font-weight: 600;
+  color:#777;
 }
 
 .section-clear {
