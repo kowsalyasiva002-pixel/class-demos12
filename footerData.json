@@ -1,0 +1,78 @@
+{
+  "sections": [
+    {
+      "title": "99acres",
+      "links": [
+        { "label": "Mobile Apps", "url": "#" },
+        { "label": "Our Services", "url": "#" },
+        { "label": "Price Trends", "url": "#" },
+        { "label": "Post your Property", "url": "#" },
+        { "label": "Real Estate Investments", "url": "#" },
+        { "label": "Builders in India", "url": "#" },
+        { "label": "Area Converter", "url": "#" },
+        { "label": "Articles", "url": "#" },
+        { "label": "Rent Receipt", "url": "#" },
+        { "label": "Customer Service", "url": "#" },
+        { "label": "Sitemap", "url": "#" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About Us", "url": "#" },
+        { "label": "Contact Us", "url": "#" },
+        { "label": "Careers", "url": "#" },
+        { "label": "Terms & Conditions", "url": "#" },
+        { "label": "Request Info", "url": "#" },
+        { "label": "Feedback", "url": "#" },
+        { "label": "Report a Problem", "url": "#" },
+        { "label": "Testimonials", "url": "#" },
+        { "label": "Privacy Policy", "url": "#" },
+        { "label": "Summons/Notices", "url": "#" },
+        { "label": "Grievances", "url": "#" },
+        { "label": "Safety Guide", "url": "#" }
+      ]
+    },
+    {
+      "title": "Our Partners",
+      "links": [
+        { "label": "Naukri.com", "url": "#" },
+        { "label": "Naukrigulf.com", "url": "#" },
+        { "label": "Jeevansathi.com", "url": "#" },
+        { "label": "Brijj.com", "url": "#" },
+        { "label": "Shiksha.com", "url": "#" },
+        { "label": "Policybazaar.com", "url": "#" },
+        { "label": "PaisaBazaar.com", "url": "#" },
+        { "label": "AmbitionBox.com", "url": "#" },
+        { "label": "FirstNaukri.com", "url": "#" },
+        { "label": "Jobhai.com", "url": "#" },
+        { "label": "Techminis.com", "url": "#" }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Contact Us",
+    "phone": "1800 41 99099",
+    "timing": "9:30 AM to 6:30 PM (Mon-Sun)",
+    "email": "feedback@99acres.com"
+  },
+  "social": [
+    { "name": "facebook", "url": "#" },
+    { "name": "youtube", "url": "#" },
+    { "name": "twitter", "url": "#" },
+    { "name": "instagram", "url": "#" }
+  ],
+  "apps": [
+    {
+      "name": "Google Play",
+      "image": "/Play.png",
+      "url": "#"
+    },
+    {
+      "name": "App Store",
+      "image": "/ios.png",
+      "url": "#"
+    }
+  ],
+  "footerText": "All trademarks are the property of their respective owners. All rights reserved - Info Edge (India) Ltd."
+}

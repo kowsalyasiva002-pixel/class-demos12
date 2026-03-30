@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaBars, FaUserCircle, FaChevronDown } from "react-icons/fa";
+import Footer from "./ Footer"
 import "./PostProperty.css";
-
 
 // ASSETS
 import step1Icon from "../public/download.png";
@@ -16,6 +16,35 @@ function PostProperty() {
   const [propertyType, setPropertyType] = useState("residential");
   const [purpose, setPurpose] = useState("");
   const [selectedType, setSelectedType] = useState("");
+
+  // ✅ FAQ STATE
+  const [activeFAQ, setActiveFAQ] = useState(null);
+
+  const toggleFAQ = (index) => {
+    setActiveFAQ(activeFAQ === index ? null : index);
+  };
+
+  // ✅ FAQ DATA
+  const faqData = [
+    {
+      question:
+        "What type of property I can post on 99acres.com for selling/renting?",
+      answer:
+        "As an owner, agent, or builder, you can post all types of residential and commercial properties for rent, lease, or sale including flats, houses, plots, office spaces, shops, showrooms, and more.",
+    },
+    {
+      question:
+        "Is posting property for selling/renting on 99acres.com FREE?",
+      answer:
+        "Yes, you can post your property listing online for sale or rent for FREE. There are no charges involved.",
+    },
+    {
+      question:
+        "Can I sell/rent out my property on my own without paying brokerage?",
+      answer:
+        "Yes, you can sell or rent your property without involving any real estate agents.",
+    },
+  ];
 
   const {
     register,
@@ -96,20 +125,20 @@ function PostProperty() {
           <div className="radio-group">
             <label>
               <input
-                type="radio" className="radio-label"
+                type="radio"
                 checked={propertyType === "residential"}
                 onChange={() => setPropertyType("residential")}
               />
-              <span className="radio-label">Residential</span>
+              Residential
             </label>
 
             <label>
               <input
-                type="radio" className="radio-label"
+                type="radio"
                 checked={propertyType === "commercial"}
                 onChange={() => setPropertyType("commercial")}
               />
-              <span className="radio-label">Commercial</span>
+              Commercial
             </label>
           </div>
 
@@ -186,46 +215,56 @@ function PostProperty() {
         </div>
       </div>
 
-      {/* ================= BANNER (MERGED HERE) ================= */}
+      {/* ================= BANNER ================= */}
       <div className="banner-container">
         <div className="top-btn">
           <button>Begin to Post your Property</button>
         </div>
 
         <div className="image-section">
-          <img
-            src="/public/visBannercompress.acecbc0b.png"
-            alt=""
-          />
+          <img src="/public/visBannercompress.acecbc0b.png" alt="" />
 
           <div className="overlay-card">
             <h2>
               With over 7 million unique visitors monthly, your property gets
-              maximum visibility on 99acres.com
+              maximum visibility
             </h2>
-
-            <div className="stats">
-              <div>
-                <p className="label">OVER</p>
-                <h3>1M</h3>
-                <p>Property Listings</p>
-              </div>
-
-              <div>
-                <p className="label">OVER</p>
-                <h3>5.5M</h3>
-                <p>Monthly Searches</p>
-              </div>
-
-              <div>
-                <p className="label">OVER</p>
-                <h3>200K</h3>
-                <p>Owners advertising monthly</p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
+
+      {/* ================= FAQ ================= */}
+<div className="faq-container">
+  <h4 className="faq-subtitle">KNOW MORE ABOUT POSTING</h4>
+  <h1 className="faq-title">Frequently Asked Questions</h1>
+
+  {faqData.map((item, index) => (
+    <div key={index} className="faq-item">
+      <div
+        className="faq-question"
+        onClick={() => toggleFAQ(index)}
+      >
+        <span>{item.question}</span>
+
+        {/* ✅ Chevron Icon */}
+        <FaChevronDown
+          className={`faq-icon ${
+            activeFAQ === index ? "rotate" : ""
+          }`}
+        />
+      </div>
+
+      {/* ✅ Answer with animation */}
+      <div
+        className={`faq-answer ${
+          activeFAQ === index ? "open" : ""
+        }`}
+      >
+        {item.answer}
+      </div>
+    </div>
+  ))}
+</div>
 
       {/* ================= MODAL ================= */}
       {showRegister && (
@@ -242,6 +281,7 @@ function PostProperty() {
           </div>
         </div>
       )}
+      <Footer />
     </div>
   );
 }

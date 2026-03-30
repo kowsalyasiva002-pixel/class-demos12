@@ -3,6 +3,7 @@ body {
   margin: 0;
   font-family: "Open Sans", Arial, sans-serif;
   background: #f6f7fb;
+  font-size:1rem; 
   
 }
 
@@ -168,7 +169,7 @@ body {
   margin-top: 12px;
   width: 100%;
   padding: 12px;
-  background: #2f66d0;
+  background: #0078db;
   color: white;
   border: none;
   border-radius: 6px;
@@ -279,4 +280,58 @@ body {
   padding: 20px;
   width: 350px;
   border-radius: 10px;
+}   /* FAQ */
+.faq-container {
+  padding: 60px;
+  background: #f7f9fc;
+}
+
+.faq-title {
+  
+      font-size: 14px;
+    line-height: 16px;
+    font-weight: 600;
+    color: #8993a4;
+    display: block;
+    text-align: left;
+    
+}
+
+.faq-item {
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+}
+
+/* Question row */
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Icon */
+.faq-icon {
+  transition: transform 0.3s ease;
+}
+
+/* Rotate when active */
+.faq-icon.rotate {
+  transform: rotate(180deg);
+}
+
+/* Answer animation */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  color: #555;
+}
+
+/* Open state */
+.faq-answer.open {
+  max-height: 200px;
+  margin-top: 10px;
 }
